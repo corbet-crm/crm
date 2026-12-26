@@ -1,0 +1,19 @@
+[package]
+name = "crm"
+version = "0.1.0"
+edition = "2024"
+description = "The relationships family's root: the house convention, ids, shared nouns, event names, paging and change types"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+publish = false
+
+[dependencies]
+# The wire format of the contract is JSON (envelopes, nouns).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Our ids are UUIDv7: the time and random bits from the operating system.
+getrandom = "0.4"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
